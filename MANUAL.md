@@ -170,6 +170,16 @@ cd sistema-de-factura_v2
 
 O descarga el ZIP desde GitHub (**Code → Download ZIP**) y descomprímelo.
 
+**Comprueba que estás en la carpeta correcta** antes de continuar: deben aparecer
+`main.py` y `requirements.txt`.
+
+```bash
+dir
+```
+
+> En macOS / Linux usa `ls`. Si solo ves `facturacion_mejorado_v2.zip`, `LICENSE` y `README.md`,
+> descargaste la **versión anterior**: ver [Solución de problemas](#28-solución-de-problemas).
+
 ### 2.3 Crear un entorno virtual (recomendado)
 
 Un entorno virtual mantiene las dependencias del proyecto separadas del resto del sistema.
@@ -263,6 +273,7 @@ Python instalado. Los datos se guardan en `data/` junto al ejecutable.
 
 | Problema | Solución |
 |---|---|
+| `Could not open requirements file: ... 'requirements.txt'` | No estás en la carpeta del proyecto (usa `cd` hasta la carpeta que contiene `main.py`) o tienes la versión anterior: ejecuta `git pull origin main` para descargar la versión actual |
 | `ModuleNotFoundError: No module named 'PySide6'` | Activa el entorno virtual y repite `pip install -r requirements.txt` |
 | `python` no se reconoce (Windows) | Reinstala Python marcando “Add Python to PATH”, o usa `py main.py` |
 | Linux: `libEGL.so.1` / `xcb` no encontrado | `sudo apt install libegl1 libxkbcommon-x11-0 libxcb-cursor0` |
