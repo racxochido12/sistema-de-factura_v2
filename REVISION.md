@@ -3,6 +3,11 @@
 > Revisión del código contenido en `facturacion_mejorado_v2.zip` (≈2,500 líneas de Python: PyQt5 + SQLite + ReportLab).
 > Los errores marcados con ✅ se **reprodujeron ejecutando la aplicación** (Qt en modo *offscreen*), no solo leyendo el código.
 
+> **Estado (v2.1):** las mejoras 1–22, 24 y 25 de la sección 7 ya están aplicadas, y los
+> errores E1–E14 están corregidos (varios con pruebas de regresión en `tests/`). La mejora 23
+> (CFDI 4.0) se descartó a propósito: es un proyecto de portafolio. El código revisado abajo
+> corresponde a la versión anterior (ZIP con PyQt5). Ver la sección 9.
+
 ---
 
 ## 1. Resumen
@@ -216,3 +221,37 @@ erDiagram
 - **DRY** (*Don’t Repeat Yourself*): si dos clases son 90 % iguales, deben ser una con parámetros.
 - **Señales y slots** de Qt para comunicar ventanas en lugar de depender de un botón concreto.
 - **No bloquear el hilo de la UI** con red o disco lento (`QThread`, `QThreadPool`).
+
+---
+
+## 9. Mejoras aplicadas (v2.1)
+
+| # | Mejora | Dónde |
+|---|---|---|
+| 1 | Error de `QWidget` eliminado (nueva UI); prueba de regresión | `ui/factura.py`, `tests/test_ui.py` |
+| 2 | Las partidas viven en una lista; el botón quitar usa el `producto_id` | `FormularioFactura.quitar_partida` |
+| 3 | El email del cliente se usa en el diálogo de correo | `ui/correo.py` |
+| 4 | Escape en PDF (`saxutils.escape`), HTML (`html.escape`) y XML (ElementTree) | `utils/` |
+| 5 | Validación de cliente, partidas, cantidad e IVA antes de guardar | `db/repositorio.py` |
+| 6 | Rutas absolutas (compatibles con PyInstaller) | `core/rutas.py` |
+| 7 | `CrearFactura` + `EditarFactura` → `FormularioFactura(factura_id=None)` | `ui/factura.py` |
+| 8 | Tema global con `QSettings` y señal `cambiado` sincronizada | `ui/tema.py`, `ui/base.py` |
+| 9 | QSS centralizado con variantes de botón; sin estilos en línea | `ui/estilos.py` |
+| 10 | `Decimal` + centavos enteros en BD, `ROUND_HALF_UP` | `core/dinero.py` |
+| 11 | `calcular_totales()` único para UI y BD | `core/servicios.py` |
+| 12 | Bus de señales `clientes/productos/facturas_cambiados` | `ui/eventos.py` |
+| 13 | Correo en `QThread`, `timeout=30`, STARTTLS o SSL | `ui/correo.py`, `utils/email_sender.py` |
+| 14 | Excepciones propias y `logging` con rotación | `core/excepciones.py`, `core/registro.py` |
+| 15 | Validación de RFC y email; cantidades con 3 decimales | `core/validaciones.py` |
+| 16 | Código fuera del ZIP, versionado directamente | raíz del repo |
+| 17 | `requirements.txt`, `requirements-dev.txt`, `.gitignore` | raíz |
+| 18 | 48 pruebas con `pytest` y `pytest-qt` | `tests/` |
+| 19 | Licencia unificada: GPL‑3.0 en README y `LICENSE` | `README.md` |
+| 20 | Cancelación con motivo y fecha; el folio se conserva | `cancelar_factura()` |
+| 21 | Datos del emisor configurables (PDF, XML, vista previa) | `ui/emisor.py` |
+| 22 | Índices + `GROUP_CONCAT` (una sola consulta para el listado) | `db/conexion.py`, `obtener_facturas()` |
+| 23 | *Descartada (CFDI 4.0)* | — |
+| 24 | Migración a PySide6 (LGPL) | `ui/` |
+| 25 | Empaquetado con PyInstaller | `facturacion.spec` |
+
+Extra: migración automática de bases de datos de la versión anterior (`PRAGMA user_version`).
