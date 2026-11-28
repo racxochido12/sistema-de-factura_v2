@@ -65,4 +65,4 @@ python -m pytest
 
 ## Licencia
 
-Distribuido bajo la licencia **GNU GPL v3.0**. Consulta el archivo [LICENSE](LICENSE).
+Distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE).

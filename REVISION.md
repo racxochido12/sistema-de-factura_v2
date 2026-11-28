@@ -246,7 +246,7 @@ erDiagram
 | 16 | Código fuera del ZIP, versionado directamente | raíz del repo |
 | 17 | `requirements.txt`, `requirements-dev.txt`, `.gitignore` | raíz |
 | 18 | 48 pruebas con `pytest` y `pytest-qt` | `tests/` |
-| 19 | Licencia unificada: GPL‑3.0 en README y `LICENSE` | `README.md` |
+| 19 | Licencia unificada: MIT en README y `LICENSE` (antes GPL‑3.0) | `LICENSE`, `README.md` |
 | 20 | Cancelación con motivo y fecha; el folio se conserva | `cancelar_factura()` |
 | 21 | Datos del emisor configurables (PDF, XML, vista previa) | `ui/emisor.py` |
 | 22 | Índices + `GROUP_CONCAT` (una sola consulta para el listado) | `db/conexion.py`, `obtener_facturas()` |
