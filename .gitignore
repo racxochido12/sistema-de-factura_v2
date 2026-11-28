@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Datos locales de la aplicación (base de datos, logs)
+data/
+*.db
+
+# Archivos generados
+factura_*.pdf
+factura_*.xml
+build/
+dist/
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
