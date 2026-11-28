@@ -82,10 +82,37 @@ erDiagram
     clientes ||--o{ facturas : "emite"
     facturas ||--|{ factura_detalle : "contiene"
     productos ||--o{ factura_detalle : "aparece en"
-    clientes { int id PK; text nombre; text rfc UK; text direccion; text email }
-    productos { int id PK; text nombre; text descripcion; real precio; text unidad; text clave_sat }
-    facturas { int id PK; int cliente_id FK; text fecha; real subtotal; real iva; real total }
-    factura_detalle { int id PK; int factura_id FK; int producto_id FK; int cantidad; real precio_unitario; real subtotal }
+    clientes {
+        int id PK
+        text nombre
+        text rfc UK
+        text direccion
+        text email
+    }
+    productos {
+        int id PK
+        text nombre
+        text descripcion
+        real precio
+        text unidad
+        text clave_sat
+    }
+    facturas {
+        int id PK
+        int cliente_id FK
+        text fecha
+        real subtotal
+        real iva
+        real total
+    }
+    factura_detalle {
+        int id PK
+        int factura_id FK
+        int producto_id FK
+        int cantidad
+        real precio_unitario
+        real subtotal
+    }
 ```
 
 ---
