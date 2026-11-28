@@ -1,90 +1,68 @@
-# sistema-de-factura_v2
-Estoy en la creación de un sistema de facturación para Futuros proyectos y aprendizaje.
-Creado con Python 
-# Sistema de Facturación Mejorado
+# Sistema de Facturación v2
 
-Este es un sistema de facturación completo desarrollado en Python con PyQt5, diseñado para gestionar clientes, productos y facturas de manera eficiente.
+Aplicación de escritorio en **Python + PySide6 (Qt 6)** para gestionar clientes, productos y
+facturas, con exportación a **PDF** y **XML**, envío por **correo** y **modo oscuro**.
+
+> Proyecto de portafolio y aprendizaje. Los documentos generados **no tienen validez fiscal**
+> (no son CFDI timbrados ante el SAT).
+
+![Listado de facturas](docs/capturas/facturas_light.png)
 
 ## Características
 
-- **Interfaz gráfica moderna** con soporte para modo oscuro
-- **Gestión de clientes** con búsqueda, edición y eliminación
-- **Gestión de productos** con búsqueda, descripción detallada, edición y eliminación
-- **Gestión de facturas** con búsqueda, vista previa, edición y eliminación
-- **Exportación de facturas** a PDF y XML con selección de ubicación
-- **Envío de facturas** por correo electrónico
-- **Base de datos SQLite** para almacenamiento persistente
+- **Clientes**: alta, edición, eliminación y búsqueda; validación de RFC y email.
+- **Productos**: precio exacto (sin errores de `float`), unidad y clave SAT.
+- **Facturas**: un solo formulario para crear y editar, cantidades decimales (kg, horas),
+  tasa de IVA configurable y totales calculados con `Decimal`.
+- **Cancelación** en lugar de borrado: el folio se conserva y queda el motivo.
+- **Exportación** a PDF (ReportLab) y XML, con los datos del **emisor** configurables.
+- **Envío por correo** (SMTP con STARTTLS o SSL) en segundo plano, sin congelar la ventana.
+- **Modo oscuro** que se aplica a toda la app, se sincroniza entre ventanas y se recuerda.
+- **Pruebas automatizadas** con `pytest` y `pytest-qt` (48 pruebas).
+- **Ejecutable** distribuible con PyInstaller.
 
-## Requisitos
+## Inicio rápido
 
-- Python 3.6 o superior
-- PyQt5
-- ReportLab (para generación de PDF)
-
-## Instalación
-
-1. Asegúrate de tener Python instalado en tu sistema
-2. Instala las dependencias necesarias:
-
-```
-pip install PyQt5 reportlab
+```bash
+pip install -r requirements.txt
 ```
 
-3. Ejecuta el programa:
-
-```
-python main.py
+```bash
+python main.py --demo
 ```
 
-## Estructura del Proyecto
+`--demo` carga clientes y productos de ejemplo la primera vez. Instrucciones completas,
+tecnologías y guía de uso en el **[Manual](MANUAL.md)**.
 
-- **assets/**: Recursos gráficos (logo, imágenes)
-- **db/**: Módulo de base de datos
-- **ui/**: Interfaces de usuario
-- **utils/**: Utilidades (generación de PDF, XML, envío de correos)
-- **config/**: Archivos de configuración
-- **main.py**: Punto de entrada principal
+## Estructura
 
-## Uso
+```
+main.py            Punto de entrada
+core/              Lógica pura: dinero (Decimal), validaciones, totales, rutas, excepciones, logging
+db/                SQLite: conexión, migraciones (PRAGMA user_version) y repositorio CRUD
+utils/             Generadores de PDF, XML, vista previa HTML y envío de correo
+ui/                Ventanas PySide6, estilos QSS, tema y bus de eventos (señales)
+tests/             Pruebas con pytest / pytest-qt
+assets/            Logo e imágenes
+docs/capturas/     Capturas de pantalla
+facturacion.spec   Configuración de PyInstaller
+```
 
-### Menú Principal
+## Pruebas
 
-El menú principal permite acceder a todas las funcionalidades del sistema:
-- Gestión de clientes
-- Gestión de productos
-- Gestión de facturas
-- Creación de facturas
+```bash
+pip install -r requirements-dev.txt
+```
 
-### Clientes
+```bash
+python -m pytest
+```
 
-- Ver listado de clientes con buscador
-- Agregar nuevos clientes
-- Editar datos de clientes existentes
-- Eliminar clientes (si no tienen facturas asociadas)
+## Documentación
 
-### Productos
-
-- Ver listado de productos con buscador
-- Ver descripción detallada de productos
-- Agregar nuevos productos
-- Editar datos de productos existentes
-- Eliminar productos (si no están en facturas)
-
-### Facturas
-
-- Ver listado de facturas con buscador
-- Ver productos incluidos en cada factura
-- Crear nuevas facturas
-- Editar facturas existentes
-- Eliminar facturas
-- Exportar facturas a PDF y XML
-- Ver vista previa de facturas
-- Enviar facturas por correo electrónico
-
-## Modo Oscuro
-
-Todas las interfaces incluyen un toggle para activar/desactivar el modo oscuro, que se sincroniza entre todas las ventanas abiertas.
+- [MANUAL.md](MANUAL.md) — tecnologías, instalación y manual de uso.
+- [REVISION.md](REVISION.md) — revisión técnica de la versión anterior y mejoras aplicadas.
 
 ## Licencia
 
-Este software es propiedad de su creador y está protegido por las leyes de derechos de autor.
+Distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE).
